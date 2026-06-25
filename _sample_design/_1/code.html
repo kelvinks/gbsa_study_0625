@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon Countdown - Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary": "#4f5d8a",
+                    "tertiary-fixed-dim": "#35dfaa",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-primary-container": "#c9c4ff",
+                    "on-secondary-fixed-variant": "#374571",
+                    "inverse-primary": "#c5c0ff",
+                    "on-surface-variant": "#464557",
+                    "surface-container-low": "#f2f3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#071843",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#3ae3ad",
+                    "primary-fixed": "#e3dfff",
+                    "secondary-container": "#bccaff",
+                    "surface-variant": "#dae2ff",
+                    "on-secondary-container": "#465482",
+                    "surface-tint": "#4f33ff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#b7c5f9",
+                    "outline": "#777589",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#25304b",
+                    "on-primary-fixed": "#130067",
+                    "surface-container-highest": "#dae2ff",
+                    "primary": "#2f00c8",
+                    "surface-container-high": "#e2e7ff",
+                    "on-tertiary-fixed-variant": "#00513b",
+                    "tertiary-container": "#006147",
+                    "tertiary-fixed": "#5dfdc5",
+                    "background": "#faf8ff",
+                    "outline-variant": "#c8c4da",
+                    "tertiary": "#004733",
+                    "on-background": "#0f1b35",
+                    "on-tertiary-fixed": "#002116",
+                    "primary-fixed-dim": "#c5c0ff",
+                    "surface-dim": "#ced9fd",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#4318ff",
+                    "surface-bright": "#faf8ff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3600e1",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-surface": "#0f1b35"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "20px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "xs": "8px",
+                    "xxl": "48px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "container-margin": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["34px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #faf8ff;
+            color: #0f1b35;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .card-shadow {
+            box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional and friendly headshot of a young woman named Adela, with a warm smile, set against a soft-focus office background with high-key natural lighting. The image should have a clean, light-mode aesthetic with subtle blue tones to match the corporate identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMLRpY4tqg7TG3KuKb7VSfG6SfEnkeDkeMIYuYLe33lG8uZU61KbymVOj5T3fUuIwbnQNAb-7lZzoeUahxUDuTsJG0cX7rffDkhJ8STU2bzlnVhtAyDrstrep8CH38u-Wm3ljHaG7J0O68gRLtCWnIr_vROEq1mgHW-PYvXG2gcId2sJ9NE59vYPvZjnrJ21Xrd1vrZyAddKouUKcnzr18_Cn8PCJGUBIyllJTz58k7HKOuhOTJbZeXYKHJVetHPUTN8BSq4e7OtZl"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Horizon Countdown</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-low transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-24 px-container-margin max-w-[1600px] mx-auto">
+<!-- Greeting Section -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Hello, Adela!</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Stay on track with your upcoming milestones.</p>
+</section>
+<div class="bento-grid">
+<!-- Urgent Summary Card (Full Width on Mobile, Large on Desktop) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-lg card-shadow relative overflow-hidden flex flex-col md:flex-row gap-lg group border border-outline-variant">
+<!-- Visual Background Accent -->
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+
+</div>
+<div class="flex-1 z-10">
+<div class="inline-flex items-center gap-xs px-sm py-1 bg-error-container text-on-error-container rounded-full mb-md">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+<span class="font-label-sm text-label-sm">URGENT</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-xs">Project Launch</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">The final deployment phase of the Horizon platform.</p>
+<div class="flex items-center gap-xl">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Remaining</span>
+<span class="font-display-lg text-display-lg text-primary">D-3</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Target Date</span>
+<span class="font-headline-sm text-headline-sm">Oct 24, 2023</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-64 flex flex-col justify-end z-10">
+<div class="mb-sm flex justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Overall Progress</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">85%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full transition-all duration-1000"></div>
+</div>
+</div>
+</div>
+<!-- Side Metric Card -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-primary-container p-lg rounded-xl card-shadow flex flex-col justify-between text-on-primary overflow-hidden relative">
+<div class="z-10">
+<span class="material-symbols-outlined text-[32px] mb-md">analytics</span>
+<h4 class="font-headline-sm text-headline-sm mb-xs">Productivity Peak</h4>
+<p class="font-body-sm text-body-sm opacity-80">You've completed 12 milestones this month. Keep the momentum!</p>
+</div>
+<div class="mt-xl z-10">
+<button class="bg-surface-container-lowest text-primary px-lg py-md rounded-xl font-label-md text-label-md active:scale-95 transition-transform">
+                        View Analytics
+                    </button>
+</div>
+<!-- Subtle graphic element -->
+<div class="absolute -bottom-8 -right-8 opacity-20">
+<span class="material-symbols-outlined text-[160px]">trending_up</span>
+</div>
+</div>
+<!-- List of Countdown Cards -->
+<div class="col-span-12">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-background">Other Countdowns</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">See All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant card-shadow hover:bg-surface-container transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">D-14</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Summer Vacation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Departure to Bali International</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[40%]"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant card-shadow hover:bg-surface-container transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">D-7</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Investor Pitch</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Series A Funding Round</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant card-shadow hover:bg-surface-container transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">cake</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">D-21</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Mom's Birthday</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Surprise Dinner Party</p>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[20%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Board / Details Section -->
+<div class="col-span-12 lg:col-span-12 bg-surface-container-low rounded-xl p-lg border border-outline-variant">
+<div class="flex flex-col md:flex-row gap-xl items-center">
+<div class="flex-shrink-0 w-full md:w-1/3">
+<div class="aspect-video rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist workspace with a sleek laptop, a cup of coffee, and a notebook on a white desk. Soft sunlight streams in from a window, creating long, elegant shadows. The style is modern corporate, professional, and calm, using a high-key color palette of whites and soft blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA4lwMrQljto_kw7l1BPDh2v1kYfBPY3p_PPiDKyhXLJrlu5vF34WtMrw5KRrUa0vvhwJQnki7zGZY_2fPpSmlxcfrG8r30ptnzg_LlmdZxhao_AIYIpr9ExADxMb9-eWrJhDfkx2oHenRe2N0itP-FQTnQT7l_ySt8D6tR46ifzgJcCw88dVgK3mMZ6CsdjmEbUzIYLW1Jem0afYbulttgtzz3n5GxfXuMDdn3a4kLRXIMJSUUzZ4XzI7gYLiK5RruU7jKKm7YCvr"/>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm mb-sm text-on-surface">Daily Tip</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">Users who set 3 or more reminders are 80% more likely to reach their goals on time. Why not set a new milestone today?</p>
+<div class="flex gap-md">
+<button class="px-lg py-md bg-primary text-on-primary rounded-xl font-label-md text-label-md active:scale-95 transition-all">Add Milestone</button>
+<button class="px-lg py-md border border-primary text-primary rounded-xl font-label-md text-label-md hover:bg-primary-container transition-all">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-container-margin pb-6 pt-2 bg-surface border-t border-outline-variant shadow-[0px_-4px_20px_rgba(112,144,176,0.08)]">
+<!-- Dash (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm">Dash</span>
+</a>
+<!-- Calendar -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</a>
+<!-- Add (FAB-like in Nav) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined text-[32px] text-primary">add_circle</span>
+<span class="font-label-sm text-label-sm">Add</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.card-shadow').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simple initialization log
+        console.log("Horizon Countdown Dashboard Initialized");
+    </script>
+</body></html>

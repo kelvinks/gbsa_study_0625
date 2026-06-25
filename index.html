@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-Day Count Application</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+    <!-- Top App Bar -->
+    <header class="top-appbar">
+        <div class="header-content">
+            <div class="brand-area">
+                <!-- GBSA SVG logo: representing Gyeonggido Business & Science Accelerator -->
+                <svg class="gbsa-logo" width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gbsa-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4318ff" />
+                            <stop offset="100%" stop-color="#35dfaa" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Dual accelerator circular arches indicating science and business synergy -->
+                    <path d="M20 70 A 35 35 0 1 1 80 70" stroke="url(#gbsa-logo-grad)" stroke-width="12" stroke-linecap="round" />
+                    <path d="M35 70 A 20 20 0 1 1 65 70" stroke="url(#gbsa-logo-grad)" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="50" cy="50" r="6" fill="#4318ff" />
+                </svg>
+                <h1 class="app-logo-text">GBSA</h1>
+            </div>
+            
+            <div class="header-actions">
+                <button id="btn-add-event" class="btn btn-primary">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    새 디데이 추가
+                </button>
+                <div class="user-avatar-header">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMLRpY4tqg7TG3KuKb7VSfG6SfEnkeDkeMIYuYLe33lG8uZU61KbymVOj5T3fUuIwbnQNAb-7lZzoeUahxUDuTsJG0cX7rffDkhJ8STU2bzlnVhtAyDrstrep8CH38u-Wm3ljHaG7J0O68gRLtCWnIr_vROEq1mgHW-PYvXG2gcId2sJ9NE59vYPvZjnrJ21Xrd1vrZyAddKouUKcnzr18_Cn8PCJGUBIyllJTz58k7HKOuhOTJbZeXYKHJVetHPUTN8BSq4e7OtZl" alt="Profile Image">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <main class="main-canvas">
+        <!-- Greeting Section -->
+        <section class="greeting-section">
+            <h2 class="greeting-title">안녕하세요? <span id="user-name" class="editable-name" contenteditable="true" spellcheck="false" title="클릭하여 이름 수정">홍길동</span> 님. <span class="material-symbols-outlined edit-name-icon">edit</span></h2>
+            <p class="greeting-subtitle">마일스톤을 기록하고 목표 달성을 시작해 보세요.</p>
+        </section>
+
+        <!-- Bento Grid Section -->
+        <section class="bento-grid">
+            <!-- Bento Urgent Card -->
+            <div id="bento-urgent-card" class="bento-card bento-urgent border-outline">
+                <div class="urgent-content-left">
+                    <div class="badge-urgent">
+                        <span class="material-symbols-outlined text-icon">priority_high</span>
+                        <span>URGENT</span>
+                    </div>
+                    <h3 id="urgent-title" class="urgent-title-text">등록된 일정이 없습니다</h3>
+                    <p id="urgent-desc" class="urgent-desc-text">다가오는 가장 중요한 일정이 이곳에 요약 표시됩니다.</p>
+                    <div class="urgent-details-row">
+                        <div class="urgent-metric">
+                            <span class="metric-label">남은 일수</span>
+                            <span id="urgent-dday" class="metric-val">-</span>
+                        </div>
+                        <div class="urgent-metric">
+                            <span class="metric-label">목표 날짜</span>
+                            <span id="urgent-date" class="metric-val">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="urgent-content-right">
+                    <div class="progress-container-bento">
+                        <div class="progress-labels-bento">
+                            <span>진행률</span>
+                            <span id="urgent-progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg-bento">
+                            <div id="urgent-progress-fill" class="progress-bar-fill-bento" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Stats Card -->
+            <div class="bento-card bento-stats">
+                <div class="stats-icon-area">
+                    <span class="material-symbols-outlined stats-icon">analytics</span>
+                </div>
+                <div class="stats-text-area">
+                    <h4 class="stats-title">마일스톤 달성 통계</h4>
+                    <p id="stats-summary" class="stats-desc">현재 진행 중인 디데이는 0개입니다. 새로운 목표를 설정해 보세요!</p>
+                </div>
+                <div class="stats-action-area">
+                    <button id="btn-stats-action" class="btn btn-on-primary">
+                        새 디데이 추가
+                    </button>
+                </div>
+                <div class="stats-bg-graphic">
+                    <span class="material-symbols-outlined">trending_up</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search, Filter & List Section -->
+        <section class="list-controls-section">
+            <div class="controls-toolbar">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">전체</button>
+                    <button class="filter-tab" data-filter="upcoming">다가오는 일정 (D-Day)</button>
+                    <button class="filter-tab" data-filter="passed">지난 일정 (D+Day)</button>
+                </div>
+                
+                <div class="search-sort-group">
+                    <div class="search-wrapper">
+                        <span class="material-symbols-outlined search-icon">search</span>
+                        <input type="text" id="search-input" placeholder="일정 검색...">
+                    </div>
+                    
+                    <div class="select-wrapper">
+                        <select id="sort-select">
+                            <option value="targetAsc">남은 시간 순 (가까운 날짜)</option>
+                            <option value="targetDesc">남은 시간 순 (먼 날짜)</option>
+                            <option value="createdDesc">최근 등록 순</option>
+                            <option value="createdAsc">과거 등록 순</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid container for D-Day items -->
+            <div id="events-grid" class="events-grid mt-lg">
+                <!-- Dynamically generated other countdown cards -->
+            </div>
+            
+            <!-- Empty state -->
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon-wrapper">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                </div>
+                <h3>일정이 없습니다</h3>
+                <p>소중한 순간이나 계획을 디데이로 등록하고 관리해 보세요.</p>
+                <button id="btn-empty-add" class="btn btn-primary">첫 일정 추가하기</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Event Modal -->
+    <div id="event-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Create New D-Day</h2>
+                <button class="btn-close-modal" id="btn-close-event-modal">&times;</button>
+            </div>
+            <form id="event-form" class="modal-body">
+                <input type="hidden" id="event-id">
+                
+                <!-- Title Input -->
+                <div class="form-group">
+                    <label for="event-title-input">Event Title</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="event-title-input" placeholder="예: 여름 휴가, 자격증 시험" required maxlength="40">
+                        <span class="material-symbols-outlined input-icon">edit_note</span>
+                    </div>
+                </div>
+                
+                <!-- Target Date Input -->
+                <div class="form-group">
+                    <label for="event-date-input">Select Date</label>
+                    <div class="input-wrapper">
+                        <input type="date" id="event-date-input" required>
+                    </div>
+                </div>
+
+                <!-- Category Input -->
+                <div class="form-group">
+                    <label>Category</label>
+                    <div class="category-grid">
+                        <button type="button" class="category-btn active" data-category="Personal">
+                            <span class="material-symbols-outlined">person</span>
+                            <span>Personal</span>
+                        </button>
+                        <button type="button" class="category-btn" data-category="Work">
+                            <span class="material-symbols-outlined">business_center</span>
+                            <span>Work</span>
+                        </button>
+                        <button type="button" class="category-btn" data-category="Travel">
+                            <span class="material-symbols-outlined">flight</span>
+                            <span>Travel</span>
+                        </button>
+                        <button type="button" class="category-btn" data-category="Other">
+                            <span class="material-symbols-outlined">category</span>
+                            <span>Other</span>
+                        </button>
+                    </div>
+                    <input type="hidden" id="event-category" value="Personal">
+                </div>
+                
+                <!-- Progress Slider -->
+                <div class="form-group">
+                    <div class="slider-header-modal">
+                        <label for="event-progress-input">진행률</label>
+                        <span id="event-progress-val">0%</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="event-progress-input" min="0" max="100" step="5" value="0">
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" id="btn-cancel-event" class="btn btn-secondary">취소</button>
+                    <button type="submit" class="btn btn-primary">Create Countdown</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Detail Live Countdown Modal -->
+    <div id="detail-modal" class="modal-overlay hidden">
+        <div class="modal-card detail-card">
+            <div class="modal-header">
+                <h2>Event Detail</h2>
+                <button class="btn-close-modal" id="btn-close-detail-modal">&times;</button>
+            </div>
+            <div class="modal-body detail-layout">
+                <div class="detail-columns">
+                    <!-- Left: Large Live Timer -->
+                    <div class="detail-timer-column">
+                        <div id="detail-category-badge" class="detail-category-badge">Category</div>
+                        <h3 id="detail-title" class="detail-title-text">이벤트 제목</h3>
+                        
+                        <div class="countdown-timer">
+                            <div class="timer-segment">
+                                <span id="timer-days" class="timer-val">00</span>
+                                <span class="timer-label">Days</span>
+                            </div>
+                            <div class="timer-divider">:</div>
+                            <div class="timer-segment">
+                                <span id="timer-hours" class="timer-val">00</span>
+                                <span class="timer-label">Hours</span>
+                            </div>
+                            <div class="timer-divider">:</div>
+                            <div class="timer-segment">
+                                <span id="timer-minutes" class="timer-val">00</span>
+                                <span class="timer-label">Minutes</span>
+                            </div>
+                            <div class="timer-divider">:</div>
+                            <div class="timer-segment">
+                                <span id="timer-seconds" class="timer-val">00</span>
+                                <span class="timer-label">Seconds</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-calendar-tag">
+                            <span class="material-symbols-outlined">calendar_today</span>
+                            <span id="detail-dates">목표일: 2026-12-31</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Note / Actions -->
+                    <div class="detail-info-column">
+                        <div class="detail-progress-box">
+                            <div class="progress-info-detail">
+                                <label for="detail-progress-slider">진행률 조절 (5% 단위)</label>
+                                <span id="detail-progress-percent">0%</span>
+                            </div>
+                            <div class="slider-wrapper-detail">
+                                <input type="range" id="detail-progress-slider" min="0" max="100" step="5" value="0">
+                            </div>
+                        </div>
+
+                        <!-- Quick Notes Area -->
+                        <div class="quick-notes-container">
+                            <label for="detail-notes-textarea" class="notes-label">
+                                <span class="material-symbols-outlined">edit_note</span>
+                                Quick Notes
+                            </label>
+                            <textarea id="detail-notes-textarea" class="notes-textarea" placeholder="일정 메모, 준비물 목록 또는 목표를 여기에 적으세요..."></textarea>
+                            <button id="btn-save-notes" class="btn btn-save-notes">Save Note</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <button id="btn-detail-complete" class="btn btn-success">
+                        <span class="material-symbols-outlined" id="icon-detail-complete">check_circle</span>
+                        <span id="text-detail-complete">완료 처리</span>
+                    </button>
+                    <button id="btn-detail-edit" class="btn btn-secondary">
+                        <span class="material-symbols-outlined">edit</span>
+                        수정
+                    </button>
+                    <button id="btn-detail-delete" class="btn btn-danger">
+                        <span class="material-symbols-outlined">delete</span>
+                        삭제
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="modal-card confirm-card">
+            <div class="modal-header">
+                <h2>Delete Milestone</h2>
+                <button class="btn-close-modal" id="btn-close-confirm-modal">&times;</button>
+            </div>
+            <div class="modal-body confirm-body">
+                <p>정말로 이 일정을 삭제하시겠습니까?</p>
+                <p class="warning-text">이 작업은 되돌릴 수 없으며, 연결된 메모도 함께 삭제됩니다.</p>
+                <div class="modal-footer">
+                    <button id="btn-confirm-cancel" class="btn btn-secondary">취소</button>
+                    <button id="btn-confirm-delete" class="btn btn-danger">삭제하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Logic script -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon Countdown - Create New D-Day</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#faf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#4f5d8a",
+                        "tertiary-fixed-dim": "#35dfaa",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-primary-container": "#c9c4ff",
+                        "on-secondary-fixed-variant": "#374571",
+                        "inverse-primary": "#c5c0ff",
+                        "on-surface-variant": "#464557",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#071843",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#3ae3ad",
+                        "primary-fixed": "#e3dfff",
+                        "secondary-container": "#bccaff",
+                        "surface-variant": "#dae2ff",
+                        "on-secondary-container": "#465482",
+                        "surface-tint": "#4f33ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b7c5f9",
+                        "outline": "#777589",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#25304b",
+                        "on-primary-fixed": "#130067",
+                        "surface-container-highest": "#dae2ff",
+                        "primary": "#2f00c8",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary-fixed-variant": "#00513b",
+                        "tertiary-container": "#006147",
+                        "tertiary-fixed": "#5dfdc5",
+                        "background": "#faf8ff",
+                        "outline-variant": "#c8c4da",
+                        "tertiary": "#004733",
+                        "on-background": "#0f1b35",
+                        "on-tertiary-fixed": "#002116",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "surface-dim": "#ced9fd",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#4318ff",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3600e1",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-surface": "#0f1b35"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "container-margin": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["34px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top AppBar (From Shared Components) -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 p-2 rounded-full active:scale-95">arrow_back</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Horizon Countdown</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young business executive with a friendly expression, set against a clean, soft-focus office background. The lighting is bright and airy, following a modern corporate SaaS aesthetic with soft highlights and high-key tones that match the pristine light-mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT321ESZVC2OB2JFs8aW5wvRmZbC0dIxYMRSg8_GQsUs-7vAM3WV8Z29VKpJa3c9Mt0rTe4_704myOF-j3Rsvi2KXQT02CYbBSZD5OYWsWSSVVY0MEDxhVotrasPlQdcH0ZZJdAHvH9GyTvIPPSQDn_m-4Z0FlTIo_aCGlJvxZt_J6d7w3K0V_VHwCXLcTbKvakWmWyuLeaxL9Re5G3pD1DcEiX6wYEwsFJDVUyd3KgcIA7fdjplRwqFlP9WSKJouJj1nI-vVgbxHc"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 px-container-margin max-w-2xl mx-auto">
+<!-- Header Section -->
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg mb-xs">Create New D-Day</h2>
+<p class="font-body-md text-on-surface-variant">Set a new milestone and start the countdown to your special moment.</p>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_18px_40px_rgba(112,144,176,0.12)] border border-outline-variant p-lg space-y-xl">
+<!-- Title Input -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="title">Event Title</label>
+<div class="relative group">
+<input class="w-full h-[54px] bg-surface-container-low border-outline-variant rounded-xl px-lg font-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="title" placeholder="e.g., Wedding Anniversary" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline">edit_note</span>
+</div>
+</div>
+<!-- Date Picker Interface -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant px-1">Select Date</label>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-md">
+<!-- Custom Calendar Header -->
+<div class="flex justify-between items-center mb-md">
+<span class="font-label-md text-primary">October 2024</span>
+<div class="flex gap-xs">
+<button class="material-symbols-outlined text-on-surface-variant p-1 hover:bg-surface-container rounded-lg transition-colors">chevron_left</button>
+<button class="material-symbols-outlined text-on-surface-variant p-1 hover:bg-surface-container rounded-lg transition-colors">chevron_right</button>
+</div>
+</div>
+<!-- Simplified Calendar Grid -->
+<div class="grid grid-cols-7 gap-2 text-center">
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider">Su</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider">Mo</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider">Tu</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider">We</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider">Th</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider">Fr</div>
+<div class="text-[10px] font-bold text-outline uppercase tracking-wider">Sa</div>
+<!-- Empty slots for alignment -->
+<div class="h-10"></div><div class="h-10"></div><div class="h-10"></div>
+<!-- Sample Dates -->
+<button class="h-10 w-full flex items-center justify-center font-body-sm rounded-lg hover:bg-surface-container transition-all">1</button>
+<button class="h-10 w-full flex items-center justify-center font-body-sm rounded-lg hover:bg-surface-container transition-all">2</button>
+<button class="h-10 w-full flex items-center justify-center font-body-sm rounded-lg hover:bg-surface-container transition-all">3</button>
+<button class="h-10 w-full flex items-center justify-center font-body-sm rounded-lg hover:bg-surface-container transition-all">4</button>
+<button class="h-10 w-full flex items-center justify-center font-body-sm rounded-lg bg-primary text-on-primary shadow-lg shadow-primary/20">5</button>
+<button class="h-10 w-full flex items-center justify-center font-body-sm rounded-lg hover:bg-surface-container transition-all">6</button>
+<button class="h-10 w-full flex items-center justify-center font-body-sm rounded-lg hover:bg-surface-container transition-all">7</button>
+<div class="col-span-7 py-2">
+<div class="h-px bg-outline-variant/30 w-full"></div>
+</div>
+<div class="col-span-7 flex justify-between px-2 pt-2">
+<span class="text-[11px] text-outline italic">Selected: Oct 05, 2024</span>
+<button class="text-[11px] font-bold text-primary hover:underline">Today</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Selection -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant px-1">Category</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+<!-- Personal -->
+<button class="flex flex-col items-center justify-center gap-xs p-md rounded-xl border border-primary bg-secondary-container/20 text-primary transition-all ring-2 ring-primary/10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm">Personal</span>
+</button>
+<!-- Work -->
+<button class="flex flex-col items-center justify-center gap-xs p-md rounded-xl border border-outline-variant hover:border-primary/50 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-outline">business_center</span>
+<span class="font-label-sm text-on-surface-variant">Work</span>
+</button>
+<!-- Travel -->
+<button class="flex flex-col items-center justify-center gap-xs p-md rounded-xl border border-outline-variant hover:border-primary/50 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-outline">flight</span>
+<span class="font-label-sm text-on-surface-variant">Travel</span>
+</button>
+<!-- Other -->
+<button class="flex flex-col items-center justify-center gap-xs p-md rounded-xl border border-outline-variant hover:border-primary/50 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-outline">category</span>
+<span class="font-label-sm text-on-surface-variant">Other</span>
+</button>
+</div>
+</div>
+<!-- Options Toggle -->
+<div class="flex items-center justify-between py-md border-t border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">notifications_active</span>
+<div>
+<p class="font-label-md text-on-surface">Enable Notification</p>
+<p class="text-[12px] text-on-surface-variant">Alert me 24 hours before</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary h-[56px] rounded-xl font-headline-sm flex items-center justify-center gap-md shadow-lg shadow-primary/30 transition-all active:scale-95 group">
+                Create Countdown
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Visual Decorative Element -->
+<div class="mt-xl relative h-48 rounded-2xl overflow-hidden shadow-sm group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent z-10"></div>
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A clean, minimalist desktop workspace featuring a sleek laptop, a small green succulent plant, and a stylish desk calendar. The scene is shot from a top-down aesthetic angle with bright, natural morning light coming from the side. The color palette is dominated by soft whites, cool grays, and the vibrant indigo blue of the SaaS brand accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB74liy4wJqorn57_SyiOUsIRVA6yzcOVyJ3iVow9ZL8zcelgCn6fpww16WJVV3HlHwbyqQZMEBjPF3O0FjdjeG3uTscPahCL5-zpzM3WEH8t9xmk7XKyuw7JkvRNj772aGZRZrXYLXwJfwnZOonZ2lwhsN-JyNQuY-mIGZYa5joO-_wt68LOxWr7ax2O4cOnoDAwV8kOgMGIaLIOCULnF2LkjFGF3KSCP4XQw9Vdzi-FBeVLn5nLKu-UtF-E76pIgOZvpY4iuvIOeU"/>
+<div class="absolute bottom-md left-md z-20 text-on-background">
+<p class="font-label-sm text-primary uppercase tracking-widest">Tip of the day</p>
+<p class="font-body-sm max-w-xs">Organize your milestones by category to get personalized dashboard insights.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (From Shared Components) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-[0px_-4px_20px_rgba(112,144,176,0.08)] rounded-t-xl">
+<div class="flex justify-around items-center px-container-margin pb-6 pt-2">
+<!-- Dash -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dash</span>
+</a>
+<!-- Calendar -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</a>
+<!-- Add (Active State) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-sm text-label-sm">Add</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-high transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interactions for category buttons
+        const categoryButtons = document.querySelectorAll('.grid-cols-2 button, .sm\\:grid-cols-4 button');
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset others
+                categoryButtons.forEach(b => {
+                    b.classList.remove('border-primary', 'bg-secondary-container/20', 'text-primary', 'ring-2', 'ring-primary/10');
+                    b.classList.add('border-outline-variant');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                    icon.classList.add('text-outline');
+                });
+                // Activate current
+                btn.classList.add('border-primary', 'bg-secondary-container/20', 'text-primary', 'ring-2', 'ring-primary/10');
+                btn.classList.remove('border-outline-variant');
+                const activeIcon = btn.querySelector('.material-symbols-outlined');
+                activeIcon.style.fontVariationSettings = "'FILL' 1";
+                activeIcon.classList.remove('text-outline');
+            });
+        });
+    </script>
+</body></html>
