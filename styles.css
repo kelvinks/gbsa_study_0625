@@ -1570,3 +1570,143 @@ input[type="range"]::-moz-range-thumb {
 input[type="range"]::-moz-range-thumb:hover {
     transform: scale(1.2);
 }
+
+/* --- In-place Inline Editing for Detail Modal --- */
+.modal-title-with-hint {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.edit-hint-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--surface-low);
+    color: var(--secondary);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    font-weight: 500;
+    align-self: flex-start;
+}
+
+.edit-hint-badge span {
+    font-size: 0.95rem;
+    color: var(--primary);
+}
+
+.detail-title-text {
+    border-bottom: 2px dashed transparent;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: inline-block;
+    padding: 2px 4px;
+    border-radius: var(--radius-sm);
+    width: fit-content;
+}
+
+.detail-title-text:hover {
+    border-bottom-color: var(--outline-variant);
+    background-color: var(--surface-low);
+}
+
+.detail-title-text:focus {
+    outline: none;
+    border-bottom-color: var(--primary);
+    background-color: var(--surface-low);
+    box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.08);
+}
+
+/* Date Inline Edit Picker styling */
+.detail-calendar-tag {
+    position: relative;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+    border: 1px dashed transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-calendar-tag:hover {
+    background-color: var(--surface-low);
+    border-color: var(--outline-variant);
+}
+
+.hidden-date-picker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Category Badge Dropdown styling */
+.category-badge-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.detail-category-badge {
+    cursor: pointer;
+    border: 1px dashed transparent;
+    transition: var(--transition-smooth);
+}
+
+.detail-category-badge:hover {
+    border-color: var(--primary);
+    opacity: 0.8;
+}
+
+.category-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background-color: var(--surface-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hover);
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    min-width: 130px;
+    gap: 4px;
+}
+
+.category-dropdown.hidden {
+    display: none !important;
+}
+
+.category-dropdown button {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    width: 100%;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--secondary);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+    font-family: var(--font-body);
+}
+
+.category-dropdown button:hover {
+    background-color: var(--surface-low);
+    color: var(--primary);
+}
+
+.category-dropdown button span {
+    font-size: 1.05rem;
+}

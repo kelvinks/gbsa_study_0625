@@ -229,15 +229,29 @@
     <div id="detail-modal" class="modal-overlay hidden">
         <div class="modal-card detail-card">
             <div class="modal-header">
-                <h2>Event Detail</h2>
+                <div class="modal-title-with-hint">
+                    <h2>Event Detail</h2>
+                    <div class="edit-hint-badge">
+                        <span class="material-symbols-outlined">info</span>
+                        <span>제목, 날짜, 카테고리를 클릭하면 바로 수정됩니다.</span>
+                    </div>
+                </div>
                 <button class="btn-close-modal" id="btn-close-detail-modal">&times;</button>
             </div>
             <div class="modal-body detail-layout">
                 <div class="detail-columns">
                     <!-- Left: Large Live Timer -->
                     <div class="detail-timer-column">
-                        <div id="detail-category-badge" class="detail-category-badge">Category</div>
-                        <h3 id="detail-title" class="detail-title-text">이벤트 제목</h3>
+                        <div class="category-badge-container">
+                            <div id="detail-category-badge" class="detail-category-badge" title="클릭하여 카테고리 변경">Category</div>
+                            <div id="detail-category-dropdown" class="category-dropdown hidden">
+                                <button type="button" data-cat="Personal"><span class="material-symbols-outlined">person</span>Personal</button>
+                                <button type="button" data-cat="Work"><span class="material-symbols-outlined">business_center</span>Work</button>
+                                <button type="button" data-cat="Travel"><span class="material-symbols-outlined">flight</span>Travel</button>
+                                <button type="button" data-cat="Other"><span class="material-symbols-outlined">category</span>Other</button>
+                            </div>
+                        </div>
+                        <h3 id="detail-title" class="detail-title-text" contenteditable="true" spellcheck="false" title="클릭하여 제목 수정">이벤트 제목</h3>
                         
                         <div class="countdown-timer">
                             <div class="timer-segment">
@@ -261,9 +275,10 @@
                             </div>
                         </div>
 
-                        <div class="detail-calendar-tag">
+                        <div class="detail-calendar-tag" title="클릭하여 목표일 수정">
                             <span class="material-symbols-outlined">calendar_today</span>
                             <span id="detail-dates">목표일: 2026-12-31</span>
+                            <input type="date" id="detail-date-picker" class="hidden-date-picker">
                         </div>
                     </div>
 
@@ -295,10 +310,6 @@
                     <button id="btn-detail-complete" class="btn btn-success">
                         <span class="material-symbols-outlined" id="icon-detail-complete">check_circle</span>
                         <span id="text-detail-complete">완료 처리</span>
-                    </button>
-                    <button id="btn-detail-edit" class="btn btn-secondary">
-                        <span class="material-symbols-outlined">edit</span>
-                        수정
                     </button>
                     <button id="btn-detail-delete" class="btn btn-danger">
                         <span class="material-symbols-outlined">delete</span>

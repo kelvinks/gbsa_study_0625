@@ -78,7 +78,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnDetailComplete = document.getElementById('btn-detail-complete');
     const textDetailComplete = document.getElementById('text-detail-complete');
     const iconDetailComplete = document.getElementById('icon-detail-complete');
-    const btnDetailEdit = document.getElementById('btn-detail-edit');
+    const detailDatePicker = document.getElementById('detail-date-picker');
+    const detailCategoryDropdown = document.getElementById('detail-category-dropdown');
     const btnDetailDelete = document.getElementById('btn-detail-delete');
 
     // Confirm Modal Elements
@@ -595,6 +596,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Note text content
         detailNotesTextarea.value = event.notes || '';
         
+        // Date picker initial value
+        if (detailDatePicker) {
+            detailDatePicker.value = event.targetDate;
+        }
+        
         // Configure Complete button status
         if (isCompleted) {
             textDetailComplete.textContent = '미완료 처리';
@@ -798,13 +804,83 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    btnDetailEdit.addEventListener('click', () => {
-        const event = events.find(ev => ev.id === selectedEventId);
-        if (event) {
-            closeDetailModal();
-            openEditModal(event);
-        }
-    });
+    // In-place Inline Editing for Detail Modal
+    const detailTitle = document.getElementById('detail-title');
+    if (detailTitle) {
+        detailTitle.addEventListener('blur', () => {
+            if (!selectedEventId) return;
+            const newTitle = detailTitle.textContent.trim();
+            if (!newTitle) {
+                const originalEvent = events.find(ev => ev.id === selectedEventId);
+                if (originalEvent) detailTitle.textContent = originalEvent.title;
+                return;
+            }
+            
+            const index = events.findIndex(ev => ev.id === selectedEventId);
+            if (index !== -1) {
+                events[index].title = newTitle;
+                saveEvents();
+                renderEvents();
+                
+                detailTitle.classList.add('saved-flash');
+                setTimeout(() => detailTitle.classList.remove('saved-flash'), 1000);
+            }
+        });
+
+        detailTitle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                detailTitle.blur();
+            }
+        });
+    }
+
+    if (detailDatePicker) {
+        detailDatePicker.addEventListener('change', (e) => {
+            if (!selectedEventId) return;
+            const newDate = e.target.value;
+            if (!newDate) return;
+            
+            const index = events.findIndex(ev => ev.id === selectedEventId);
+            if (index !== -1) {
+                events[index].targetDate = newDate;
+                saveEvents();
+                renderEvents();
+                
+                openDetailModal(events[index]);
+            }
+        });
+    }
+
+    const detailCategoryBadge = document.getElementById('detail-category-badge');
+    if (detailCategoryBadge && detailCategoryDropdown) {
+        detailCategoryBadge.addEventListener('click', (e) => {
+            e.stopPropagation();
+            detailCategoryDropdown.classList.toggle('hidden');
+        });
+
+        window.addEventListener('click', () => {
+            detailCategoryDropdown.classList.add('hidden');
+        });
+
+        detailCategoryDropdown.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!selectedEventId) return;
+                const newCat = btn.dataset.cat;
+                
+                const index = events.findIndex(ev => ev.id === selectedEventId);
+                if (index !== -1) {
+                    events[index].category = newCat;
+                    saveEvents();
+                    renderEvents();
+                    
+                    openDetailModal(events[index]);
+                }
+                detailCategoryDropdown.classList.add('hidden');
+            });
+        });
+    }
 
     btnDetailDelete.addEventListener('click', () => {
         if (selectedEventId) {
